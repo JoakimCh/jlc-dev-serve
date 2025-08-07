@@ -1,14 +1,14 @@
 {
   "name": "jlc-dev-serve",
   "type": "module",
-  "version": "0.9.12",
+  "version": "0.9.15",
   "author": "Joakim L. Christiansen (https://joakimch.github.io)",
   "license": "MIT",
   "dependencies": {
     "jlc-websocket": "^0.9.3",
     "chokidar": "^4.0.3",
-    "@expo/devcert": "^1.1.4",
-    "mime": "^4.0.6"
+    "@expo/devcert": "^1.2.0",
+    "mime": "^4.0.7"
   },
   "bin": "./jlc-dev-serve.js",
   "repository": "github:JoakimCh/jlc-dev-serve",

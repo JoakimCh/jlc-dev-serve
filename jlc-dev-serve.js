@@ -43,7 +43,10 @@ const config = {
   js_bootstrap: process.env.JS_BOOTSTRAP,
   js_bootstrap_custom: process.env.JS_BOOTSTRAP_CUSTOM,
   no_live_reload: envSwitch(process.env.NO_LIVE_RELOAD),
-  no_directory_listing: envSwitch(process.env.NO_DIRECTORY_LISTING)
+  no_directory_listing: envSwitch(process.env.NO_DIRECTORY_LISTING),
+  allow_origin: process.env.ALLOW_ORIGIN,
+  allow_methods: process.env.ALLOW_METHODS,
+  allow_headers: process.env.ALLOW_HEADERS,
 }
 // get rid of undefined values and print the config
 log('⚙️ Current configuration:', JSON.parse(JSON.stringify(config))) // alt. 🪛
@@ -223,7 +226,9 @@ async function createServer() {
       }
       log('🪪 Getting a certificate for "localhost" (might require admin-privileges on first run)...')
       const devcert = await import('@expo/devcert')
-      const result = await devcert.certificateFor('localhost')
+      const result = await devcert.certificateFor('localhost', {
+        skipCertutilInstall: false
+      })
       key = result.key
       cert = result.cert
     }
@@ -328,6 +333,9 @@ async function serveFile(request, response, filePath, config) {
     response.end() // browser cache is then used
   } else {
     // response.statusCode = 200
+    if (config.ALLOW_ORIGIN) response.setHeader('Access-Control-Allow-Origin', config.ALLOW_ORIGIN)
+    if (config.ALLOW_METHODS) response.setHeader('Access-Control-Allow-Methods', config.ALLOW_METHODS)
+    if (config.ALLOW_HEADERS) response.setHeader('Access-Control-Allow-Headers', config.ALLOW_HEADERS)
     response.setHeader('Etag', eTag)
     response.setHeader('Content-Type', mime.getType(filePath) || 'application/octet-stream')
     if (request.method == 'HEAD') {
