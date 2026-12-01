@@ -48,8 +48,9 @@ const config = {
   allow_methods: process.env.ALLOW_METHODS,
   allow_headers: process.env.ALLOW_HEADERS,
 }
-// get rid of undefined values and print the config
-log('⚙️ Current configuration:', JSON.parse(JSON.stringify(config))) // alt. 🪛
+// TLS and bootstrap settings may contain inline sensitive values.
+const {cert, key, pass, js_bootstrap_custom, ...printableConfig} = config
+log('⚙️ Current configuration:', JSON.parse(JSON.stringify(printableConfig)))
 // check for insane config
 if (process.env.PUBLIC && process.env.HOST) {
   throw Error(`Can't set both PUBLIC and HOST, because PUBLIC will set the HOST for you.`)
